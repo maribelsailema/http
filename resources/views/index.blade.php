@@ -33,7 +33,9 @@
 <select id="id_autor"></select>
 
 <br><br>
-
+<input type="text" id="buscarTitulo" placeholder="Buscar libro">
+<button id="btnBuscarLibro">Buscar</button>
+    
 <button id="btnInsertarLibro">Insertar</button>
 <button id="btnActualizarLibro">Actualizar</button>
 
@@ -270,6 +272,35 @@ function eliminarLibro(id){
     });
 
 }
+    $("#btnBuscarLibro").click(function(){
+
+    let titulo = $("#buscarTitulo").val();
+
+    $.ajax({
+        url: apiLibros + "/buscar/" + titulo,
+        type: "GET",
+        dataType: "json",
+
+        success: function(response){
+
+            let tabla = "<table border=1><tr><th>id</th><th>titulo</th><th>año</th><th>autor</th></tr>";
+
+            response.forEach(e => {
+                tabla += `
+                <tr>
+                <td>${e.idLibro}</td>
+                <td>${e.titulo}</td>
+                <td>${e.anio_publicacion}</td>
+                <td>${e.autor ? e.autor.nombre + " " + e.autor.apellido : ''}</td>
+                </tr>`;
+            });
+
+            tabla += "</table>";
+            $("#tablaLibros").html(tabla);
+        }
+    });
+
+});
 
 </script>
 </body>
